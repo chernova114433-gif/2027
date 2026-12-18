@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Наш 2027</title>
+<meta name="claude:search" content="Общий планер пары на 2027 год: виш-листы, копилка, трекер привычек, день вдвоём раз в месяц, заметки, вечера кино, карта желаний и идеи для свиданий с фотоотчётами. Нежная палитра: пудровый розовый, дымчатый и графитовый, стикеры-эмодзи в рамках-сообщениях. Рассчитан на телефон, подходит как мини-приложение для Telegram.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#DEC4C9;--cd:rgba(255,255,255,.4);--ink:#181717;--mu:#594E4C;--ln:rgba(255,255,255,.9);--au:#594E4C;--ac:#977272;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px 16px 48px}
+h2,h3,.tile b,.sum,.hero h1{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:600}
+h2{font-size:30px;line-height:1;margin:0}h3{font-size:23px;margin:20px 0 8px}
+.mu,small{color:var(--mu)}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:120px 22px 26px;color:#FFF4E4;background:linear-gradient(165deg,#F4A862,#E0603F 30%,#9A3550 58%,#34233A)}
+.hero h1{margin:0;font-size:32px;line-height:1.08;text-shadow:0 1px 12px rgba(40,10,20,.35)}
+.moon{position:absolute;top:24px;right:26px;width:28px;height:28px;border-radius:50%;box-shadow:inset -8px 4px 0 #FFE7BF}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.tile{display:block;text-decoration:none;color:inherit;background:var(--cd);border:1px solid var(--ln);border-radius:20px;padding:16px 14px;min-height:92px}
+.tile i{display:block;font-style:normal;font-size:26px}
+.tile b{display:block;font-size:21px;line-height:1.1;margin:8px 0 2px}
+.hd{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
+.hd a{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--ln);border-radius:50%;background:var(--cd);color:var(--ink);text-decoration:none;font-size:20px}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:10px}
+.hh{display:flex;align-items:center;gap:10px}.hh b{flex:1}
+.l{list-style:none;margin:12px 0;padding:0}
+.r{display:flex;align-items:center;gap:10px;background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:8px 8px 8px 12px;margin-bottom:8px}
+.r span{flex:1;overflow-wrap:anywhere}.r.d span{text-decoration:line-through;color:var(--mu)}
+.ck{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--au);background:none;color:#1D1916;font-weight:700}
+.r.d .ck{background:var(--au)}
+.x{flex:none;min-width:34px;height:34px;background:none;border:0;color:var(--mu);font-size:22px;line-height:1}
+.x.arm{color:#D2573F;font-size:13px;font-weight:600}
+input,textarea{font:inherit;color:var(--ink);background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;min-width:0}
+textarea,.card input[type=date]{width:100%;box-sizing:border-box}
+.card input[type=date]{margin:10px 0 8px}
+input[type=radio],input[type=checkbox]{width:18px;height:18px;padding:0;border:0;accent-color:var(--au)}
+button,.btn{font:600 15px Manrope,system-ui,sans-serif;cursor:pointer}
+.add button,.col>button,.btn{background:var(--au);color:#1D1916;border:0;border-radius:12px;padding:11px 14px}
+.btn{display:inline-flex;align-items:center;white-space:nowrap}
+.add{display:flex;align-items:center;gap:8px;margin:12px 0}.add>input{flex:1}.add button{margin-left:auto}
+.col{display:flex;flex-direction:column;gap:8px}
+.ch{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mu)}
+.tabs{display:flex;gap:6px;padding:4px;background:var(--cd);border:1px solid var(--ln);border-radius:14px}
+.tabs button{flex:1;border:0;background:none;color:var(--mu);padding:9px;border-radius:10px}
+.tabs .on{background:var(--au);color:#1D1916}
+.sum{font-size:42px;line-height:1}
+.bar{height:12px;border-radius:8px;background:var(--ln);overflow:hidden;margin:12px 0 8px}
+.bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#F4A862,#E0603F)}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.dy{aspect-ratio:1;border-radius:10px;border:1px solid var(--ln);background:none;color:var(--mu)}
+.dy.td{border-color:var(--ink)}.dy.on{background:var(--au);border-color:var(--au);color:#1D1916}
+.g{columns:2;column-gap:10px}
+figure{position:relative;margin:0 0 10px;break-inside:avoid;border-radius:14px;overflow:hidden;background:var(--cd)}
+figure img{display:block;width:100%}
+figcaption{padding:6px 8px;font-size:13px;color:var(--mu)}
+figure .x{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.5);color:#fff;border-radius:17px}
+.nt{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+:focus-visible{outline:2px solid var(--au);outline-offset:2px}
+.hero{padding-top:150px;color:#fff;background:linear-gradient(170deg,#D3B3B8,#977272 55%,#594E4C)}
+.bb{display:inline-block;border:2px solid #fff;border-radius:20px 20px 20px 5px;padding:4px 12px;background:rgba(255,255,255,.3);font-size:22px;line-height:1.3;letter-spacing:3px;white-space:nowrap}
+.hero .bb{position:absolute;top:22px;left:22px}
+.hd .bb{margin-left:auto;font-size:18px;padding:3px 10px;letter-spacing:2px}
+.tile{border:2px solid #fff;border-radius:26px 26px 26px 6px}
+.tile i{font-size:24px;letter-spacing:4px;white-space:nowrap}
+.card,.r{border-width:2px}
+.ck,.add button,.col>button,.btn,.tabs .on,.dy.on{color:#fff}
+.bar i{background:linear-gradient(90deg,#DEC4C9,#977272)}
+.x.arm{color:#7A2E2E}
+#t{display:none;position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:88%;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<main></main>
+<div id="t" role="status"></div>
+<script>
+const CUR='₽',$=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>(+n).toLocaleString('ru-RU'),today=()=>new Date().toLocaleDateString('ru-RU');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const toast=m=>{const t=$('#t');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3000)};
+let D={};
+try{D=JSON.parse(localStorage.getItem('us2027'))||{}}catch(e){}
+const d0={wish:[],bank:{goal:'',target:0,log:[]},habits:[],days:{},notes:[],movies:[],board:[],ideas:[],dates:[]};
+for(const k in d0)if(!D[k])D[k]=d0[k];
+const arr=k=>k.split('.').reduce((o,p)=>o[p],D);
+const save=()=>{try{localStorage.setItem('us2027',JSON.stringify(D))}catch(e){toast('Не удалось сохранить: нет места. Удалите часть фото.')}};
+const T={wish:'her'},V={};
+const tg=window.Telegram&&window.Telegram.WebApp;
+if(tg){try{tg.ready();tg.expand()}catch(e){}}
+
+const head=t=>`<div class="hd"><a href="#" aria-label="Назад">←</a><h2>${t}</h2><span class="bb">${ST[location.hash.slice(1)]||''}</span></div>`;
+const fr=a=>a.length?a.filter(x=>x.done).length+'/'+a.length:'пока пусто';
+const row=(t,dn,k,i)=>`<li class="r${dn?' d':''}"><button class="ck" data-a="tg" data-k="${k}" data-i="${i}" aria-label="Готово">${dn?'✓':''}</button><span>${esc(t)}</span><button class="x" data-a="rm" data-k="${k}" data-i="${i}" aria-label="Удалить">×</button></li>`;
+const add=(f,ph)=>`<form class="add" data-f="${f}"><input name="t" placeholder="${ph}" maxlength="200" autocomplete="off" required><button>Добавить</button></form>`;
+const none='<li class="mu">Пока пусто. Добавьте первое.</li>';
+const sumB=()=>D.bank.log.reduce((a,x)=>a+x.a,0);
+const up=k=>`<div class="add"><input id="cap" placeholder="Подпись (по желанию)" maxlength="80"><label class="btn">＋ Фото<input type="file" accept="image/*" multiple hidden data-up="${k}"></label></div><div class="g">${D[k].map((p,i)=>`<figure><img src="${esc(p.u)}" alt="${esc(p.c)}"><button class="x" data-a="rm" data-k="${k}" data-i="${i}" aria-label="Удалить">×</button><figcaption>${p.c?esc(p.c)+', ':''}${p.d}</figcaption></figure>`).join('')}</div>`;
+const shrink=f=>new Promise(r=>{const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{const s=Math.min(1,600/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);r(c.toDataURL('image/jpeg',.7))};i.onerror=()=>r(null);i.src=u});
+
+const TL=[['wish','🎁','Виш-лист',()=>fr(D.wish)],
+['bank','🐷','Копилка',()=>{const s=sumB();return D.bank.target?Math.min(100,Math.round(s/D.bank.target*100))+'%':s?fmt(s)+' '+CUR:'пока пусто'}],
+['habits','🔥','Привычки',()=>D.habits.length?'в работе: '+D.habits.length:'пока пусто'],
+['days','🤍','День вдвоём',()=>Object.values(D.days).filter(x=>x.done).length+'/12'],
+['notes','📝','Заметки',()=>D.notes.length?'записей: '+D.notes.length:'пока пусто'],
+['movies','🎬','Вечер кино',()=>fr(D.movies)],
+['board','✨','Карта желаний',()=>D.board.length?'фото: '+D.board.length:'пока пусто'],
+['dates','🥂','Свидания',()=>fr(D.ideas)]];
+const ST={wish:'💫🪄🤍',bank:'🪙✨🤍',habits:'🥛🫧⭐',days:'🛁🕯️🤍',notes:'✉️🪶🤍',movies:'🍿🧸✨',board:'🪽🌠⭐',dates:'🐚🥂✉️'};
+V.home=()=>`<section class="hero"><span class="bb">🦢⭐🤍</span><h1>Я создала это приложение, чтобы наш 2027 год стал ахуенным</h1></section><div class="tiles">${TL.map(([k,i,n,f])=>`<a class="tile" href="#${k}"><i>${ST[k]}</i><b>${n}</b><small>${f()}</small></a>`).join('')}</div>`;
+
+V.wish=()=>{const w=T.wish;return head('Виш-лист')+`<div class="tabs">${[['her','Её'],['his','Его']].map(([k,n])=>`<button data-a="tab" data-k="wish" data-v="${k}" class="${w==k?'on':''}">${n}</button>`).join('')}</div>`+add('wish',w=='her'?'Чего хочется ей':'Чего хочется ему')+`<ul class="l">${D.wish.map((x,i)=>x.who==w?row(x.t,x.done,'wish',i):'').join('')||none}</ul>`};
+
+V.bank=()=>{const b=D.bank,s=sumB(),p=b.target?Math.min(100,Math.round(s/b.target*100)):0;return head('Копилка')+`<div class="card"><form class="col" data-f="goal"><input name="g" placeholder="На что копим" value="${esc(b.goal)}" maxlength="80"><input name="s" type="number" inputmode="numeric" min="0" placeholder="Цель, ${CUR}" value="${b.target||''}"><button>Сохранить цель</button></form></div><div class="card"><div class="sum">${fmt(s)} ${CUR}</div><div class="bar"><i style="width:${p}%"></i></div><small>${b.target?p+'% от '+fmt(b.target)+' '+CUR:'Задайте цель, и появится прогресс'}</small></div><form class="add" data-f="dep"><input name="a" type="number" inputmode="numeric" min="1" placeholder="Сумма" required><input name="c" placeholder="Комментарий" maxlength="60"><button>＋</button></form><ul class="l">${b.log.map((x,i)=>`<li class="r"><span>${esc(x.c||'Взнос')}<br><small>${x.d}</small></span><b>+${fmt(x.a)}</b><button class="x" data-a="rm" data-k="bank.log" data-i="${i}" aria-label="Удалить">×</button></li>`).join('')}</ul>`};
+
+const streak=h=>{let n=0,d=new Date();if(!h.d[iso(d)])d.setDate(d.getDate()-1);while(h.d[iso(d)]){n++;d.setDate(d.getDate()-1)}return n};
+V.habits=()=>{const n=new Date(),w=[...Array(7)].map((_,j)=>new Date(n.getFullYear(),n.getMonth(),n.getDate()-((n.getDay()+6)%7)+j));return head('Привычки')+add('hab','Новая привычка: вода, шаги, сон…')+(D.habits.map((h,i)=>`<div class="card"><div class="hh"><b>${esc(h.n)}</b><span class="mu">⭐ ${streak(h)}</span><button class="x" data-a="rm" data-k="habits" data-i="${i}" aria-label="Удалить">×</button></div><div class="wk">${w.map((d,j)=>`<button class="dy${h.d[iso(d)]?' on':''}${iso(d)==iso(n)?' td':''}" data-a="hb" data-i="${i}" data-d="${iso(d)}">${'ПВСЧПСВ'[j]}</button>`).join('')}</div></div>`).join('')||'<p class="mu">Пока пусто. Добавьте привычку и отмечайте дни недели.</p>')};
+
+const MO=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+V.days=()=>head('День только вдвоём')+'<p class="mu">Раз в месяц только вы двое. Выберите дату и распишите план дня.</p>'+MO.map((n,i)=>{const m=D.days[i]||{},p=String(i+1).padStart(2,'0');return `<div class="card"><div class="hh"><b>${n}</b><label class="ch"><input type="checkbox" data-m="1" data-i="${i}" data-p="done"${m.done?' checked':''}> было</label></div><input type="date" data-m="1" data-i="${i}" data-p="date" min="2027-${p}-01" max="2027-${p}-${new Date(2027,i+1,0).getDate()}" value="${esc(m.date)}"><textarea rows="3" data-m="1" data-i="${i}" data-p="plan" placeholder="План: завтрак, прогулка, ужин…">${esc(m.plan)}</textarea></div>`}).join('');
+
+V.notes=()=>head('Заметки для двоих')+`<form class="col" data-f="note"><textarea name="t" rows="3" placeholder="Мысль, договорённость, список покупок…" required></textarea><div class="add"><label class="ch"><input type="radio" name="w" value="her" checked> Она</label><label class="ch"><input type="radio" name="w" value="his"> Он</label><button>Сохранить</button></div></form>`+D.notes.map((n,i)=>`<div class="card"><div class="hh"><small>${n.who=='his'?'Он':'Она'}, ${n.d}</small><button class="x" data-a="rm" data-k="notes" data-i="${i}" aria-label="Удалить">×</button></div><p class="nt">${esc(n.t)}</p></div>`).join('');
+
+V.movies=()=>{const m=D.movies.map((x,i)=>[x,i]),r=a=>a.map(([x,i])=>row(x.t,x.done,'movies',i)).join(''),s=m.filter(a=>a[0].done);return head('Вечер кино')+add('movie','Фильм или сериал')+`<h3>Хотим посмотреть</h3><ul class="l">${r(m.filter(a=>!a[0].done))||none}</ul>`+(s.length?`<h3>Уже смотрели</h3><ul class="l">${r(s)}</ul>`:'')};
+
+V.board=()=>head('Карта желаний')+'<p class="mu">Фото того, о чём мечтаете. Добавлять могут оба.</p>'+up('board');
+V.dates=()=>head('Свидания')+add('idea','Идея для свидания')+`<ul class="l">${D.ideas.map((x,i)=>row(x.t,x.done,'ideas',i)).join('')||none}</ul><h3>Фотоотчёты</h3>`+up('dates');
+
+const F={
+ wish:o=>D.wish.unshift({t:o.t,who:T.wish,done:0}),
+ goal:o=>{D.bank.goal=o.g;D.bank.target=+o.s||0},
+ dep:o=>{if(+o.a>0)D.bank.log.unshift({a:+o.a,c:o.c,d:today()})},
+ hab:o=>D.habits.push({n:o.t,d:{}}),
+ note:o=>D.notes.unshift({t:o.t,who:o.w,d:today()}),
+ movie:o=>D.movies.unshift({t:o.t,done:0}),
+ idea:o=>D.ideas.unshift({t:o.t,done:0})
+};
+const A={
+ tg:e=>{arr(e.dataset.k)[e.dataset.i].done^=1},
+ rm:e=>{if(!e.classList.contains('arm')){e.classList.add('arm');e.textContent='Удалить?';setTimeout(()=>{e.classList.remove('arm');e.textContent='×'},2500);return 1}arr(e.dataset.k).splice(e.dataset.i,1)},
+ tab:e=>{T[e.dataset.k]=e.dataset.v},
+ hb:e=>{const h=D.habits[e.dataset.i],d=e.dataset.d;if(h.d[d])delete h.d[d];else h.d[d]=1}
+};
+function render(){const k=location.hash.slice(1);$('main').innerHTML=V[k]?V[k]():V.home()}
+document.addEventListener('click',ev=>{const e=ev.target.closest('[data-a]');if(e&&A[e.dataset.a](e)!==1){save();render()}});
+document.addEventListener('submit',ev=>{ev.preventDefault();const n=ev.target.dataset.f,o={};new FormData(ev.target).forEach((v,k)=>o[k]=String(v).trim());if(!F[n]||('t' in o&&!o.t))return;F[n](o);save();render()});
+const sv=ev=>{const e=ev.target,d=e.dataset;if(d.m){const m=D.days[d.i]||(D.days[d.i]={});m[d.p]=e.type=='checkbox'?e.checked:e.value;save()}};
+document.addEventListener('input',sv);
+document.addEventListener('change',async ev=>{sv(ev);const e=ev.target;if(e.dataset.up){const k=e.dataset.up,c=($('#cap')||{}).value||'';for(const f of e.files){const u=await shrink(f);if(u)D[k].unshift({u,c:c.trim(),d:today()})}save();render()}});
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+render();
+</script>
+</body>
+</html>
